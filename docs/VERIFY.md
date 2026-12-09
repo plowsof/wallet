@@ -17,13 +17,13 @@ Every release includes a file called `SHA256SUMS.txt`. It lists a fingerprint fo
 **Windows** (PowerShell):
 
 ```powershell
-Get-FileHash .\The-Monero-Wallet-1.0.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\The-Monero-Wallet-1.1.0-win-x64.exe -Algorithm SHA256
 ```
 
 **macOS:**
 
 ```sh
-shasum -a 256 The-Monero-Wallet-1.0.0-mac-arm64.dmg
+shasum -a 256 The-Monero-Wallet-1.1.0-mac-arm64.dmg
 ```
 
 **Linux**, with `SHA256SUMS.txt` in the same folder:
@@ -41,7 +41,7 @@ A checksum list could be replaced together with the files if this page were ever
 With the [GitHub CLI](https://cli.github.com) installed:
 
 ```sh
-gh attestation verify The-Monero-Wallet-1.0.0-linux-amd64.deb --repo themonerowallet/wallet
+gh attestation verify The-Monero-Wallet-1.1.0-linux-amd64.deb --repo themonerowallet/wallet
 ```
 
 A pass means the file was built by this repository's [release workflow](../.github/workflows/release.yml) on GitHub's machines, and has not been changed since.
