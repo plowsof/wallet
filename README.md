@@ -17,7 +17,7 @@ Your keys are created and encrypted on your device. There is no account, and not
 
 </div>
 
-> **Version 1.0.0.** The wallet has been reviewed and tested by its makers, including real payments on Monero's test network. It has not been audited by an outside firm yet, so use it for everyday amounts and keep savings in a hardware or cold wallet.
+> **Version 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
 
 ## Get the wallet
 
@@ -74,8 +74,8 @@ Both the website and the wallet are also served as Tor onion services, for use i
 
 | | Onion address |
 |---|---|
-| Wallet | `http://pouwtlkvicrsd2rws5ngcnvgtngjznapdaypdd7tvl4rl4mzgebtc5ad.onion` |
-| Website | `http://r6cmylt36wv4kere3edvvfjx7ngeuxpvtiuuqua2pteoqkyeezswcmid.onion` |
+| Wallet | `http://moneroxzys4rzlmvck3c3g5mk372inoy4tz6ukgmxoznjfg5dqya6kqd.onion` |
+| Website | `http://monerowg4lofspkey46giv3lnwqpotwxrhp5lxkxr3pzctfz6pz4diyd.onion` |
 
 The onion wallet is the same build, file for file, as the one at app.themonerowallet.com. The onion website carries no analytics. Opened from its onion address, the wallet can also connect to a Monero node that has an `.onion` address.
 

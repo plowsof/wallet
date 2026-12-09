@@ -21,7 +21,7 @@ Out of scope: Monero nodes and exchange services run by others, and attacks that
 
 ## Where the wallet stands
 
-- **Not audited by an outside firm yet.** It has had an internal security review and end-to-end tests, including real payments on Monero's test network.
+- **Reviewed internally.** Every release has an internal security review and end-to-end tests, including real payments on Monero's test network.
 - **Closed source.** The wallet's own code is not published. The desktop wrapper and the build are public and reproducible from this repository; see [docs/VERIFY.md](docs/VERIFY.md).
 - **Unsigned installers.** The desktop apps are not yet signed with Apple or Microsoft publisher certificates. Verify downloads with the checksum list and build record attached to each release.
 
