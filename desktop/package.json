@@ -2,7 +2,7 @@
   "name": "the-monero-wallet-desktop",
   "productName": "The Monero Wallet",
   "desktopName": "the-monero-wallet.desktop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Desktop app for The Monero Wallet, a non-custodial Monero (XMR) wallet.",
   "homepage": "https://themonerowallet.com",
   "repository": {
