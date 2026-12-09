@@ -1,0 +1,115 @@
+# Builds the desktop apps for Windows, macOS and Linux, tests them, and publishes a release.
+#
+# The wallet itself is not built here. Each job downloads the web build that is published at
+# https://app.themonerowallet.com, checks every file against the checksums pinned in desktop/wallet.lock.json,
+# and wraps it with desktop/main.js. Run it from the Actions tab: "Run workflow".
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a release when every build and test passes
+        type: boolean
+        default: true
+      mac_runner:
+        description: Machine type for the macOS build (either one builds both the Apple silicon and the Intel app)
+        type: choice
+        default: macos-latest
+        options:
+          - macos-latest
+          - macos-15
+          - macos-15-intel
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-latest }
+          - { name: macOS, os: "${{ inputs.mac_runner || 'macos-latest' }}" }
+          - { name: Linux, os: ubuntu-latest }
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install the build tools (exact versions from the lock file)
+        run: npm ci
+      - name: Download the wallet and check every file against the pinned checksums
+        run: node scripts/fetch-wallet.mjs
+      - name: Let Chromium's sandbox run on the Linux runner
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Test the app
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then xvfb-run -a node scripts/smoke.mjs; else node scripts/smoke.mjs; fi
+      - name: Build the installers
+        run: npx electron-builder --publish never
+      - name: Start the packaged app and check that it shows the wallet
+        run: node scripts/selftest.mjs
+      - name: Collect the installers
+        run: |
+          mkdir -p ../out
+          find dist -maxdepth 1 -type f -name 'The-Monero-Wallet-*' \( -name '*.exe' -o -name '*.dmg' -o -name '*.AppImage' -o -name '*.deb' \) -exec cp {} ../out/ \;
+          ls -l ../out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installers-${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  release:
+    name: Publish the release
+    needs: build
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: out
+          pattern: installers-*
+          merge-multiple: true
+      - name: Write the checksum list
+        working-directory: out
+        run: |
+          sha256sum -- * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Record where these files were built (signed build provenance)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: out/*
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./desktop/package.json').version")"
+          notes="docs/release-notes/v${version}.md"
+          gh release create "v${version}" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "The Monero Wallet ${version}" --notes-file "$notes" --latest

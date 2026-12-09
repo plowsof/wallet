@@ -1,0 +1,67 @@
+name: Something is not working
+description: Tell us what went wrong so we can fix it.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never post a recovery phrase, private key, password or backup file here.** This page is public. Nobody from this project will ever ask for them.
+        A transaction ID or address is not secret, but it is public once posted, so leave it out unless it is needed.
+  - type: input
+    id: version
+    attributes:
+      label: Wallet version
+      description: Shown under Settings, About.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where are you using the wallet?
+      options:
+        - Desktop app, Windows
+        - Desktop app, macOS
+        - Desktop app, Linux
+        - Installed from the browser, Android
+        - Installed from the browser, iPhone or iPad
+        - In a browser tab
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and browser
+      description: For example "Windows 11" or "iPhone 16, iOS 26, Safari".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead? Include the exact words of any message the wallet showed.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. ...
+  - type: dropdown
+    id: network
+    attributes:
+      label: Which network?
+      options:
+        - Mainnet (real XMR)
+        - Stagenet or testnet
+        - Demo wallet
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you post
+      options:
+        - label: This report contains no recovery phrase, private key, password or backup file.
+          required: true

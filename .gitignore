@@ -1,0 +1,6 @@
+node_modules/
+desktop/wallet/
+desktop/dist/
+desktop/build/icon.png
+out/
+.DS_Store

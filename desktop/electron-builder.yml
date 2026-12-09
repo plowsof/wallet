@@ -1,0 +1,56 @@
+appId: com.themonerowallet.desktop
+productName: The Monero Wallet
+copyright: Copyright (c) 2026 The Monero Wallet
+artifactName: The-Monero-Wallet-${version}-${os}-${arch}.${ext}
+directories:
+  output: dist
+  buildResources: build
+files:
+  - main.js
+  - package.json
+  - wallet/**
+asar: true
+npmRebuild: false
+# Switch off the Electron features this app never uses, so they cannot be turned against it.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+  enableCookieEncryption: true
+  resetAdHocDarwinSignature: true
+mac:
+  category: public.app-category.finance
+  # No Apple Developer ID yet: the app is ad-hoc signed, so macOS asks you to confirm the first launch (see docs/INSTALL.md).
+  identity: "-"
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  darkModeSupport: true
+  extendInfo:
+    NSCameraUsageDescription: The camera is used only when you choose to scan a Monero payment QR code.
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+dmg:
+  sign: false
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+linux:
+  category: Finance
+  synopsis: Private, non-custodial Monero (XMR) wallet
+  executableName: the-monero-wallet
+  syncDesktopName: true
+  maintainer: The Monero Wallet <noreply@themonerowallet.com>
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]

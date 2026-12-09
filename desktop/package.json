@@ -1,0 +1,30 @@
+{
+  "name": "the-monero-wallet-desktop",
+  "productName": "The Monero Wallet",
+  "desktopName": "the-monero-wallet.desktop",
+  "version": "1.0.0",
+  "description": "Desktop app for The Monero Wallet, a non-custodial Monero (XMR) wallet.",
+  "homepage": "https://themonerowallet.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/themonerowallet/wallet.git"
+  },
+  "author": {
+    "name": "The Monero Wallet",
+    "email": "noreply@themonerowallet.com"
+  },
+  "license": "SEE LICENSE IN ../LICENSE.md",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "fetch": "node scripts/fetch-wallet.mjs",
+    "start": "electron .",
+    "test": "node scripts/smoke.mjs",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.65.2"
+  }
+}

@@ -1,0 +1,23 @@
+name: Suggest an improvement
+description: Something the wallet should do, or do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation, not only the solution. It helps us find the best way to solve it.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you use the wallet most?
+      options:
+        - Desktop app
+        - Phone
+        - Browser tab

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem (private)
+    url: https://github.com/themonerowallet/wallet/security/advisories/new
+    about: Please do not describe security problems in a public issue.
+  - name: Guides and answers
+    url: https://themonerowallet.com/faq/
+    about: How to create, restore, back up and move a wallet, and what the wallet does and does not do.
