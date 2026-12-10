@@ -2,6 +2,15 @@
 
 All notable changes to The Monero Wallet. Dates are UTC.
 
+## 1.3.1 (2026-12-10)
+
+Easier for MyMonero users. Wallets, keys and backups are unchanged.
+
+### Wallet (web)
+- A link to the app ending in `#restore` opens the restore screen directly, for new visitors and, after unlocking, for existing users. The guide for MyMonero users links there
+- The restore screen says which phrases work: 25-word Monero, 16-word Polyseed and 13-word MyMonero
+- Rescan can start from a month and year, not only from a block height. Useful when a restored wallet shows too little because the start date was too late
+
 ## 1.3.0 (2026-12-10)
 
 Faster connections, honest progress while scanning, and a way back in for MyMonero users. Wallets, keys and backups are unchanged.

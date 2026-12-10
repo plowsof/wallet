@@ -13,7 +13,7 @@ Your keys are created and encrypted on your device. There is no account, and not
 
 </div>
 
-> **Web wallet 1.3.0, desktop apps 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
+> **Web wallet 1.3.1, desktop apps 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
 
 ## Get the wallet
 
