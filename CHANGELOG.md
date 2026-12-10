@@ -2,6 +2,27 @@
 
 All notable changes to The Monero Wallet. Dates are UTC.
 
+## 1.2.0 (2026-12-10)
+
+A cleaner, calmer design for the web wallet. Wallets, keys and backups are unchanged.
+
+### Wallet (web)
+- Flat, solid controls: one orange button for the main action on each screen, outlined buttons for the rest, no glow or glass effects
+- Form fields with clear borders and a sharp focus outline; corners are smaller throughout
+- New typeface: IBM Plex Sans, with aligned figures for amounts; IBM Plex Mono only for addresses, keys and transaction IDs
+- A simpler first screen: "Create a new wallet", "I already have a wallet" and a demo link. The wallet name and network moved under "More options" on the next step, and opening a backup file moved to the restore screen
+- The home screen drops the row of status tiles; the 30-day summary shows on wide screens only
+- Background images now work offline after the first visit
+- The desktop build is pinned to this web version in `desktop/wallet.lock.json`; the desktop installers stay at 1.1.0 until the next desktop release
+
+## 1.1.1 (2026-12-10)
+
+A visual update to the web wallet. Wallets, keys and backups are unchanged.
+
+### Wallet (web)
+- The balance card shows the Monero symbol in muted colours, from the official Monero press kit
+- The welcome and lock screens have a quiet photo background in the dark theme, with the controls on a glass panel
+
 ## 1.1.0 (2026-12-09)
 
 A new look, a new logo and a more useful home screen. Wallets, keys and backups are unchanged: update and carry on.

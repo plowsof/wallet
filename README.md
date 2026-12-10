@@ -1,23 +1,19 @@
 <div align="center">
 
-<img src="https://themonerowallet.com/icons/icon-192.png" width="88" height="88" alt="The Monero Wallet logo">
+<img src="docs/images/logo.svg" width="88" height="88" alt="The Monero Wallet logo">
 
 # The Monero Wallet
 
 **A private, non-custodial Monero (XMR) wallet for Windows, macOS, Linux, phones and the web.**<br>
 Your keys are created and encrypted on your device. There is no account, and nothing secret reaches a server.
 
-[**Download for desktop**](https://github.com/themonerowallet/wallet/releases/latest) &nbsp;·&nbsp;
-[**Open the web wallet**](https://app.themonerowallet.com) &nbsp;·&nbsp;
-[Website](https://themonerowallet.com) &nbsp;·&nbsp;
-[Guides](https://themonerowallet.com/blog/) &nbsp;·&nbsp;
-[Security](https://themonerowallet.com/security/)
+**[Download for desktop](https://github.com/themonerowallet/wallet/releases/latest)** &nbsp;&nbsp; **[Open the web wallet](https://app.themonerowallet.com)** &nbsp;&nbsp; [Website](https://themonerowallet.com) &nbsp;&nbsp; [Guides](https://themonerowallet.com/blog/) &nbsp;&nbsp; [Security](https://themonerowallet.com/security/)
 
-<img src="https://themonerowallet.com/screens/overview.png" alt="The wallet on a computer and on a phone: balance, receive screen with QR code, and the review screen before sending" width="100%">
+<img src="docs/images/screenshot-hero.jpg" alt="The Monero Wallet on a computer showing the balance, recent payments and the last 30 days, with a phone in front showing the receive screen and its QR code" width="100%">
 
 </div>
 
-> **Version 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
+> **Web wallet 1.2.0, desktop apps 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
 
 ## Get the wallet
 
@@ -50,6 +46,14 @@ Step-by-step instructions for every device, including the first-launch warning o
 - **Buy and swap** through a link-out to an exchange service. The wallet never handles the exchange itself.
 
 Not available yet: hardware wallets, multisig, Tor built into the desktop app, 13-word MyMonero phrases, and translations. The [full list](https://themonerowallet.com/features/) is on the website.
+
+## Screenshots
+
+<img src="docs/images/screenshot-phones.jpg" alt="Four phone screens of The Monero Wallet: the home screen with balance and recent activity, the review screen before sending 0.75 XMR, the activity list, and the details of a received payment" width="100%">
+
+<img src="docs/images/screenshot-desktop.jpg" alt="The Monero Wallet on a computer: the activity list with search and filters, and the settings screen" width="100%">
+
+The screens come from the wallet's demo mode, which uses play coins on a simulated network. Try it yourself at [app.themonerowallet.com](https://app.themonerowallet.com) under "Just looking, or testing?".
 
 ## How your keys are protected
 
