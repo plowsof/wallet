@@ -2,6 +2,21 @@
 
 All notable changes to The Monero Wallet. Dates are UTC.
 
+## 1.3.0 (2026-12-10)
+
+Faster connections, honest progress while scanning, and a way back in for MyMonero users. Wallets, keys and backups are unchanged.
+
+### Wallet (web)
+- **Faster, sturdier node connection.** The wallet now asks several public nodes at once and uses the fastest one that is up to date, instead of trying them one by one. A node that is down or slow no longer delays opening the wallet. The built-in list grew from 3 to 12 nodes run by different operators, each checked for HTTPS and browser access on every path the wallet uses
+- The wallet keeps using the node that worked last time while it stays fast, so it doesn't hop between operators on every visit
+- Node & sync shows the node's response time, and a new "Find a faster node" button checks the public nodes again
+- The wallet reconnects by itself when the device comes back online
+- **Time left while scanning.** The balance card and the sync status show an estimate such as "about 6 min left", measured from the actual scan speed
+- Scan progress no longer drops back to 0% every 45 seconds during long scans, and it now counts from the restore point, so the bar moves evenly with the real work
+- **Restore from MyMonero.** 13-word MyMonero phrases can be restored (the MyMonero service closed in January 2026). The keys are derived the MyMonero way and checked against independent test vectors, and the wallet opens with the same address as before
+- Faster restores: the scan starts a week before the estimated height instead of two months, on top of the month the restore screen already steps back. That is roughly 38,000 fewer blocks to scan for a typical restore
+- A wallet that is added or restored now opens on its home screen
+
 ## 1.2.0 (2026-12-10)
 
 A cleaner, calmer design for the web wallet. Wallets, keys and backups are unchanged.

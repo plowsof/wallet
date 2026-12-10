@@ -13,7 +13,7 @@ Your keys are created and encrypted on your device. There is no account, and not
 
 </div>
 
-> **Web wallet 1.2.0, desktop apps 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
+> **Web wallet 1.3.0, desktop apps 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
 
 ## Get the wallet
 
@@ -36,8 +36,8 @@ Step-by-step instructions for every device, including the first-launch warning o
 - **Send, receive, scan.** Pay an address, a QR code or a payment link. Every payment is shown on one review screen before it is signed.
 - **A fresh address for each payer**, with private labels, so your incoming payments cannot be linked together.
 - **Several wallets under one password**, including view-only wallets that can watch funds but not spend them.
-- **Restore from anywhere.** 25-word phrases from the official Monero wallets, Feather, Cake Wallet and Monerujo; 16-word Polyseed phrases; or private keys.
-- **Your node or a public one.** Public nodes are checked before use and replaced automatically when one fails.
+- **Restore from anywhere.** 25-word phrases from the official Monero wallets, Feather, Cake Wallet and Monerujo; 16-word Polyseed phrases; 13-word MyMonero phrases; or private keys.
+- **Your node or a public one.** The wallet asks several public nodes at once and uses the fastest one that is up to date; if it stops answering, the wallet moves on by itself.
 - **Payment proofs.** Prove to a seller that you paid, or check a proof you were given.
 - **Coin control.** See the individual coins behind your balance and freeze the ones you do not want spent.
 - **Encrypted backup file.** Move every wallet, label, note and contact to another device in one file.
