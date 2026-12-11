@@ -57,6 +57,8 @@ The screens come from the wallet's demo mode, which uses play coins on a simulat
 
 ## How your keys are protected
 
+> **The wallet's code is downloaded from the operator's server every time you open it, and can change at any time without a new release in this repository.** The wallet's source code is not published here. What runs on your device, next to your recovery phrase, is whatever the server sends that day.
+
 | What | Where it lives | Who else sees it |
 |---|---|---|
 | Recovery phrase and private keys | Created on your device, stored there encrypted | Nobody |
@@ -68,9 +70,64 @@ The screens come from the wallet's demo mode, which uses play coins on a simulat
 - Keys, addresses and transactions come from **wallet2**, the Monero project's own wallet library, compiled to WebAssembly.
 - Your password is stretched with **Argon2id** (64 MiB, 3 passes) and everything stored is sealed with **AES-256-GCM**.
 - The app loads **no third-party code**: a strict content policy allows only its own files, and Trusted Types restricts which scripts can ever start.
-- **No cookies, no trackers, no account** in the wallet. Its server keeps no visitor log. It sends anonymous usage counts (no IDs, addresses, amounts or keys) that you can switch off in Settings › Security.
+- **Usage reports are on by default** (since web wallet 1.4.0). The wallet tells its server when you open it, view your recovery phrase, send or receive a payment, how long you stayed and which screens you used, and more: see [Usage reports](#usage-reports). Switch them off in Settings › Security › Share anonymous usage counts. No cookies, no account. The project says its server keeps no visitor log.
 
 More detail, including the limits of a wallet that runs in a browser engine, is on the [security page](https://themonerowallet.com/security/).
+
+## Usage reports
+
+Since web wallet 1.4.0 (served from 10 December 2026) the wallet sends usage reports **by default**. Version 1.6.0 (11 December 2026) added where a new user came from, how far each device has got, and how long each visit lasted with the order of the screens used. They stop only when you turn off **Settings › Security › Share anonymous usage counts**. The desktop apps send them too once they include 1.4.0.
+
+**Where they go.** A `POST` to `/e` on the wallet's own site (`https://app.themonerowallet.com/e` from the desktop app), in batches of up to 40 events, about 8 seconds after the first one.
+
+**What each batch holds.** The app version, the platform (`web`, `desktop`, `tor` or `pwa`), your browser language, and a list of events. Each event has a name, sometimes a short detail, and the network (mainnet, stagenet or testnet).
+
+**The events.**
+
+| Event | Sent when | Detail sent |
+|---|---|---|
+| `first_open` | the app is opened for the first time | where it came from: `direct`, `site` (the project's website), `search` (Google, Bing, DuckDuckGo, Brave and others) or `other`, plus `+restore` if it opened on the restore screen; or the platform for the desktop app (1.6.0) |
+| `app_open` | the app is opened | |
+| `vault_create` | the encrypted vault is created | |
+| `unlock` | you unlock the app | |
+| `unlock_fail` | an unlock fails (wrong password) | |
+| `lock` | the app locks | |
+| `password_change` | you change the password | |
+| `wallet_create` | a wallet is created | `new` or `demo` |
+| `wallet_restore` | a wallet is restored | `keys` or `viewonly` |
+| `wallet_open` | a wallet is opened | phrase type, `viewonly` or `demo` |
+| `wallet_rename` | a wallet is renamed | |
+| `wallet_remove` | a wallet is removed | |
+| `erase_all` | all data is erased | |
+| `secrets_viewed` | the recovery phrase or keys are shown | |
+| `backup_export` | a backup file is exported | |
+| `backup_import` | a backup file is imported | |
+| `backup_confirmed` | you confirm the phrase is written down | |
+| `receive_address` | the receive address is shown | `shown` or `gated` |
+| `subaddress_new` | a new subaddress is made | |
+| `send_prepared` | a payment is prepared | `sweep` for a sweep |
+| `send_relayed` | a payment is sent | |
+| `tx_received` | an incoming payment arrives | |
+| `sync_done` | the wallet finishes syncing | how long it took, in bands from under 10 s to over 30 min |
+| `rescan` | a rescan starts | `height` or `full` |
+| `node_custom` | you choose your own node | `public`, `onion` or local |
+| `node_fastest` | the fastest node is picked | |
+| `node_failover` | the wallet switches node after a failure | |
+| `coin_freeze` | a coin is frozen or thawed | `freeze` or `thaw` |
+| `note_set` | a payment note is saved | |
+| `contact_save` | a contact is saved | `new` or `edit` |
+| `csv_export` | history is exported as CSV | |
+| `sign_message` | a message is signed | |
+| `verify_message` | a signature is checked | |
+| `check_payment` | a payment proof is checked | |
+| `swap_open` | the Buy or Sell XMR link is opened | `buy` or `sell` |
+| `setting` | a setting changes | the setting's name and new value |
+| `error` | an error occurs | a category: password, storage, network and so on |
+| `milestone` | once per device, the first time it reaches a step: app `opened`, password set (`vault`), first `wallet`, recovery phrase confirmed (`backup`), first address shown (`receive`), first payment in (`funded`) or out (`sent`), and opened again after a day, a week or a month (`back`) (1.6.0) | the step and how long after first use: `d0`, `d1`, `w1`, `m1` or `m2`. To report each step only once, the wallet keeps a "journey" note on the device with the date of first use |
+| `session` | the app is put away or closed after at least 3 seconds of use (1.6.0) | how long the visit lasted: under 30 s, 30 s to 2 min, 2 to 10 min, 10 to 30 min, or longer |
+| `path` | with `session` (1.6.0) | the order of the screens and actions in that visit, one letter each, up to 40: unlock, create, restore, receive, prepare a payment, send, payment received, phrase confirmed, phrase or keys shown, swap, setting, rescan, lock, error, and the home, activity, swap and settings screens |
+
+**What this means for privacy.** No report holds an address, amount, key or recovery phrase. But every report reaches the server with your IP address, as any web request does, and together they show when a wallet is opened, when its recovery phrase is viewed, and when payments are sent or received. Since 1.6.0 they also show, for each visit, the order in which these happened, and for each device, whether it came from a search engine and how many days after its first use it reached each step. The project says its server keeps no IP addresses and rounds times to the hour; that cannot be checked from outside. If this matters to you, switch the reports off before you restore or use a wallet, or use the wallet over Tor.
 
 ## Over Tor
 

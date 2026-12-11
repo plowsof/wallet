@@ -31,7 +31,7 @@ Out of scope: Monero nodes and exchange services run by others, and attacks that
 - Stored data is encrypted with a key stretched from your password by Argon2id (64 MiB, 3 passes) and sealed with AES-256-GCM.
 - The page runs under a strict Content-Security-Policy with Trusted Types: no third-party scripts, styles, fonts or frames can load.
 - The desktop app shows the wallet in a sandboxed window with no access to Node.js or the file system, refuses to navigate anywhere else, and allows only camera (for QR codes) and clipboard access.
-- The wallet has no account, no cookies and no third-party trackers, and its server keeps no visitor log. Anonymous usage counts (no IDs, addresses, amounts or keys) can be switched off in Settings › Security.
+- The wallet has no account and no cookies. Since web wallet 1.4.0 it sends usage reports by default (see the README, "Usage reports"); switch them off in Settings › Security › Share anonymous usage counts. The project says its server keeps no visitor log.
 - Security reports: contact@themonerowallet.com or a private advisory on GitHub.
 
 Details and known limits: <https://themonerowallet.com/security/>
