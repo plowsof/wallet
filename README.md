@@ -13,7 +13,7 @@ Your keys are created and encrypted on your device. There is no account, and not
 
 </div>
 
-> **Web wallet 1.3.1, desktop apps 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
+> **Web wallet 1.6.0, desktop apps 1.1.0.** The wallet is reviewed and tested by its makers before every release, including real payments on Monero's test network. Use it for everyday amounts and keep savings in a hardware or cold wallet.
 
 ## Get the wallet
 
@@ -68,7 +68,7 @@ The screens come from the wallet's demo mode, which uses play coins on a simulat
 - Keys, addresses and transactions come from **wallet2**, the Monero project's own wallet library, compiled to WebAssembly.
 - Your password is stretched with **Argon2id** (64 MiB, 3 passes) and everything stored is sealed with **AES-256-GCM**.
 - The app loads **no third-party code**: a strict content policy allows only its own files, and Trusted Types restricts which scripts can ever start.
-- **No analytics, no cookies, no account** in the wallet. Its server keeps no visitor log.
+- **No cookies, no trackers, no account** in the wallet. Its server keeps no visitor log. It sends anonymous usage counts (no IDs, addresses, amounts or keys) that you can switch off in Settings › Security.
 
 More detail, including the limits of a wallet that runs in a browser engine, is on the [security page](https://themonerowallet.com/security/).
 

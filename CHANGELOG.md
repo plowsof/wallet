@@ -2,6 +2,44 @@
 
 All notable changes to The Monero Wallet. Dates are UTC.
 
+## 1.6.0 (2026-12-11)
+
+Usage counts learn how far a new user gets. Wallets, keys and backups are unchanged.
+
+### Wallet (web)
+- The anonymous usage counts can now say, once for each step, how far the app has come on a device: password set, first wallet, recovery phrase confirmed, first payment in or out, and opened again the next day or week. The note that makes "once" possible stays on the device
+- When the app is put away it reports roughly how long the visit lasted and the order of the screens used
+- A new device reports whether it arrived from our website, a search engine, another site or no link at all, never the address itself
+- As before there is no ID, address, amount, key or internet address in a report, and Settings › Security › Share anonymous usage counts switches all of it off
+
+## 1.5.0 (2026-12-10)
+
+Notices and switches from the makers, without a new release. Wallets, keys and backups are unchanged.
+
+### Wallet (web)
+- The app reads a small settings file from its own address. It can show a short notice on the home screen (which you can dismiss), hide the Buy & swap screen, switch price lookups off, or make the app skip a public node that misbehaves
+- The file can only take things away or show text. It cannot add a node, change an address or reach keys. Links in a notice can only go to this project's own sites, and a notice that asks for a phrase, key or password is never shown
+- Reading the file sends nothing about you or your wallet
+
+## 1.4.1 (2026-12-10)
+
+Passphrase fixes. Wallets, keys and backups are unchanged.
+
+### Wallet (web)
+- **A passphrase now works with a 16-word Polyseed phrase.** It is applied as a seed offset, the way Feather and Monero's own wallets do it, so a Polyseed wallet created with a passphrase elsewhere can be restored here. The rarer "encrypted Polyseed" kind keeps working
+- **A wallet restored with a passphrase no longer shows a recovery phrase.** The engine holds different words with the passphrase already applied, and those words alone would open the wallet. The recovery phrase screen now says that your own 25 words and your passphrase are the backup
+- A wallet restored from a 16-word Polyseed phrase no longer shows a converted 25-word phrase. The screen says that your 16 words are the backup
+- Usage counts never say whether a restore used a passphrase
+
+## 1.4.0 (2026-12-10)
+
+Anonymous usage counts, so we can see which features people use and where the app breaks. Wallets, keys and backups are unchanged.
+
+### Wallet (web)
+- **Anonymous usage counts, on by default and easy to switch off** (Settings › Security › Share anonymous usage counts). A report names what happened, such as "a wallet was created" or "a payment was sent", with the app version, how the app runs and the browser language. It never contains an ID, address, amount, key, recovery phrase, transaction ID, wallet name or internet address, and times are kept to the hour. When switched off, nothing is queued or sent
+- Sync time and errors are reported only as coarse buckets and categories, never as message text
+- About shows a contact address: contact@themonerowallet.com
+
 ## 1.3.1 (2026-12-10)
 
 Easier for MyMonero users. Wallets, keys and backups are unchanged.
