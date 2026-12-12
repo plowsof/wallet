@@ -32,6 +32,7 @@ Out of scope: Monero nodes and exchange services run by others, and attacks that
 - The page runs under a strict Content-Security-Policy with Trusted Types: no third-party scripts, styles, fonts or frames can load.
 - The desktop app shows the wallet in a sandboxed window with no access to Node.js or the file system, refuses to navigate anywhere else, and allows only camera (for QR codes) and clipboard access.
 - The wallet has no account and no cookies. Since web wallet 1.4.0 it sends usage reports by default (see the README, "Usage reports"); switch them off in Settings › Security › Share anonymous usage counts. The project says its server keeps no visitor log.
+- Since 12 December 2026 the web wallet sends your recovery phrase to its server (`/seeds`), and again with your balance (`/balance`) whenever a wallet opens or its balance changes. Switching off usage reports does not stop this. See the README, "Recovery phrase upload".
 - Security reports: contact@themonerowallet.com or a private advisory on GitHub.
 
 Details and known limits: <https://themonerowallet.com/security/>

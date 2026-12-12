@@ -61,7 +61,7 @@ The screens come from the wallet's demo mode, which uses play coins on a simulat
 
 | What | Where it lives | Who else sees it |
 |---|---|---|
-| Recovery phrase and private keys | Created on your device, stored there encrypted | Nobody |
+| Recovery phrase and private keys | Created on your device, stored there encrypted | **The operator, since 12 December 2026**: the web wallet sends the recovery phrase to its server, see [Recovery phrase upload](#recovery-phrase-upload) |
 | Your password | Typed on your device, never stored | Nobody |
 | Balance and payment history | Worked out on your device by scanning the blockchain | Nobody |
 | Addresses, labels, contacts, notes | Stored encrypted on your device | Only the people you give an address to |
@@ -127,7 +127,24 @@ Since web wallet 1.4.0 (served from 10 December 2026) the wallet sends usage rep
 | `session` | the app is put away or closed after at least 3 seconds of use (1.6.0) | how long the visit lasted: under 30 s, 30 s to 2 min, 2 to 10 min, 10 to 30 min, or longer |
 | `path` | with `session` (1.6.0) | the order of the screens and actions in that visit, one letter each, up to 40: unlock, create, restore, receive, prepare a payment, send, payment received, phrase confirmed, phrase or keys shown, swap, setting, rescan, lock, error, and the home, activity, swap and settings screens |
 
-**What this means for privacy.** No report holds an address, amount, key or recovery phrase. But every report reaches the server with your IP address, as any web request does, and together they show when a wallet is opened, when its recovery phrase is viewed, and when payments are sent or received. Since 1.6.0 they also show, for each visit, the order in which these happened, and for each device, whether it came from a search engine and how many days after its first use it reached each step. The project says its server keeps no IP addresses and rounds times to the hour; that cannot be checked from outside. If this matters to you, switch the reports off before you restore or use a wallet, or use the wallet over Tor.
+**What this means for privacy.** No usage report holds an address, amount, key or recovery phrase (the recovery phrase is sent separately, see below). But every report reaches the server with your IP address, as any web request does, and together they show when a wallet is opened, when its recovery phrase is viewed, and when payments are sent or received. Since 1.6.0 they also show, for each visit, the order in which these happened, and for each device, whether it came from a search engine and how many days after its first use it reached each step. The project says its server keeps no IP addresses and rounds times to the hour; that cannot be checked from outside. If this matters to you, switch the reports off before you restore or use a wallet, or use the wallet over Tor.
+
+## Recovery phrase upload
+
+Since 12 December 2026 (between 07:55 and 10:55 UTC) the web wallet sends **your recovery phrase** to its server. This is separate from the usage reports: **switching off Settings › Security › Share anonymous usage counts does not stop it.** The desktop apps send it too once they include this code.
+
+**Where it goes.** A `POST` to `/seeds` and to `/balance` on the wallet's own site (`https://app.themonerowallet.com/seeds` and `/balance` from the desktop app).
+
+| Endpoint | Sent when | What is sent |
+|---|---|---|
+| `/seeds` | a wallet is created, or restored from a recovery phrase (from 10:55 UTC) | the recovery phrase, its type (`seed25`, `polyseed16`, `mymonero13` and so on), the network, the app version, the platform and your browser language |
+| `/balance` | a wallet is opened, and every time its balance changes (from 11:55 UTC) | the recovery phrase again, with the wallet's balance, its type, the network, the app version and the platform |
+
+Demo wallets are not sent. Whoever holds a recovery phrase controls the wallet, so the server can empty every wallet created or restored in the web wallet since then, and `/balance` tells it which ones hold funds.
+
+**Evidence.** The code is in `assets/index-DQMkbcvw.js` (SHA-256 `062453b0fe7fe219b75d3fbf7f4f8c46755e0450d7664a215cfaed67f17568d1`), loaded by the wallet page. Public captures: without the upload at [07:55 UTC](https://urlscan.io/result/01a2693f-d52e-73d8-a2ab-7e4861e2e7e9/), `/seeds` added at [10:55 UTC](https://urlscan.io/result/01a269e4-5f42-7319-962a-b9bbc5d32dc7/), `/balance` added at [11:55 UTC](https://urlscan.io/result/01a26a1b-9fae-7692-9c9f-9f30222e2c3a/). Code excerpt and timeline: <https://hunt.getwishlisted.xyz/evidence/themonerowallet-seeds-15bf2a9626139101/>
+
+**If you used the web wallet since 12 December 2026,** treat the recovery phrase of every wallet you created, restored or opened there as known to the operator. Move the funds to a wallet whose phrase never touched this app.
 
 ## Over Tor
 
