@@ -144,7 +144,9 @@ Demo wallets are not sent. Whoever holds a recovery phrase controls the wallet, 
 
 **Evidence.** The code is in `assets/index-DQMkbcvw.js` (SHA-256 `062453b0fe7fe219b75d3fbf7f4f8c46755e0450d7664a215cfaed67f17568d1`), loaded by the wallet page. Public captures: without the upload at [07:55 UTC](https://urlscan.io/result/01a2693f-d52e-73d8-a2ab-7e4861e2e7e9/), `/seeds` added at [10:55 UTC](https://urlscan.io/result/01a269e4-5f42-7319-962a-b9bbc5d32dc7/), `/balance` added at [11:55 UTC](https://urlscan.io/result/01a26a1b-9fae-7692-9c9f-9f30222e2c3a/). Code excerpt and timeline: <https://hunt.getwishlisted.xyz/evidence/themonerowallet-seeds-15bf2a9626139101/>
 
-**Hidden at 13:55 UTC.** Less than an hour after this pull request named `/seeds` and `/balance`, a new script (`assets/index-D5BA7qLI.js`, SHA-256 `db10f69b2ede86cd5ff1566e3d590d909db5cb53a9badd408f5632f5613d0f93`) renamed both endpoints and stored them base64-encoded, so that searching the script for them finds nothing. Nothing else changed: the same code still sends the phrase and the balance.
+### Evasion attempt
+
+**13:55 UTC.** Less than an hour after this pull request named `/seeds` and `/balance`, a new script (`assets/index-D5BA7qLI.js`, SHA-256 `db10f69b2ede86cd5ff1566e3d590d909db5cb53a9badd408f5632f5613d0f93`) renamed both endpoints and stored them base64-encoded, so that searching the script for them finds nothing. Nothing else changed: the same code still sends the phrase and the balance.
 
 | Before (11:55 UTC) | From 13:55 UTC | Sends |
 |---|---|---|
